@@ -1,15 +1,13 @@
 <script setup lang="ts">
 useSeoMeta({
-  titleTemplate: "%s - Chien Vo Quang"
+  titleTemplate: "%s - Chien Vo Quang",
 });
 </script>
 
 <template>
   <UApp>
-    <UMain>
-      <NuxtLayout>
-        <NuxtPage />
-      </NuxtLayout>
-    </UMain>
+    <NuxtLayout>
+      <NuxtPage />
+    </NuxtLayout>
   </UApp>
 </template>

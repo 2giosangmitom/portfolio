@@ -11,6 +11,15 @@ export default defineContentConfig({
       source: "author.md",
       schema: z.object({
         name: z.string(),
+        socials: z
+          .array(
+            z.object({
+              name: z.string(),
+              icon: z.string(),
+              href: z.string().url(),
+            }),
+          )
+          .min(1),
       }),
     }),
   },

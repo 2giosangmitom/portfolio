@@ -6,7 +6,7 @@ useSeoMeta({
   description: "Personal website of Chien Vo Quang",
 });
 
-const { data: authorPage } = await useAsyncData("author", () => queryCollection("author").first());
+const { data: author } = await useAsyncData("author", () => queryCollection("author").first());
 
 const links = ref<ButtonProps[]>([
   {
@@ -21,7 +21,7 @@ const links = ref<ButtonProps[]>([
     label: "Projects",
     to: "/projects",
     color: "neutral",
-    variant: "outline",
+    variant: "soft",
     trailingIcon: "lucide:arrow-right",
   },
 ]);
@@ -29,14 +29,10 @@ const links = ref<ButtonProps[]>([
 
 <template>
   <UMain>
-    <UPageHero
-      v-if="authorPage"
-      :title="authorPage.name"
-      :links="links"
-      orientation="horizontal"
-      reverse
-      :ui="{}"
-    >
+    <UPageHero v-if="author" :links="links" orientation="horizontal" reverse :ui="{}">
+      <template #title>
+        <p class="font-heading">{{ author.name }}</p>
+      </template>
       <NuxtImg
         provider="github"
         src="2giosangmitom"
@@ -46,7 +42,7 @@ const links = ref<ButtonProps[]>([
         height="400"
       />
       <template #body>
-        <ContentRenderer :value="authorPage" />
+        <ContentRenderer :value="author" />
       </template>
     </UPageHero>
   </UMain>

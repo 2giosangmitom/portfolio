@@ -12,6 +12,6 @@ const colorMode = useColorMode();
       format="svg"
       class="shrink-0"
     />
-    <span>Chien Vo Quang</span>
+    <span class="font-heading">Chien Vo Quang</span>
   </span>
 </template>

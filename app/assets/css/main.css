@@ -2,5 +2,97 @@
 @import "@nuxt/ui";
 
 @theme {
-  --default-font-family: "Inter";
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-heading: "Open Runde", sans-serif;
+}
+
+@theme static {
+  --color-flamingo-50: oklch(97.63% 0.0086 17.3);
+  --color-flamingo-100: oklch(95.49% 0.0163 17.44);
+  --color-flamingo-200: oklch(92.62% 0.0265 17.64);
+  --color-flamingo-300: oklch(89.97% 0.0358 17.84);
+  --color-flamingo-400: oklch(87.97% 0.0418 17.98);
+  --color-flamingo-500: oklch(68.56% 0.1259 20.87);
+  --color-flamingo-600: oklch(61.46% 0.1356 21.84);
+  --color-flamingo-700: oklch(52.91% 0.1232 22.19);
+  --color-flamingo-800: oklch(45.58% 0.1006 21.84);
+  --color-flamingo-900: oklch(40.02% 0.0813 21.37);
+  --color-flamingo-950: oklch(26.89% 0.0551 21.42);
+
+  --color-blue-50: oklch(96.55% 0.0149 260.73);
+  --color-blue-100: oklch(93.14% 0.0313 261.74);
+  --color-blue-200: oklch(88.41% 0.0535 260.65);
+  --color-blue-300: oklch(82.73% 0.08 259.61);
+  --color-blue-400: oklch(76.64% 0.1113 259.88);
+  --color-blue-500: oklch(55.86% 0.2255 262.09);
+  --color-blue-600: oklch(48.75% 0.2051 262.46);
+  --color-blue-700: oklch(41.74% 0.1685 262.95);
+  --color-blue-800: oklch(37.13% 0.1331 262.27);
+  --color-blue-900: oklch(33.08% 0.106 261.67);
+  --color-blue-950: oklch(24.75% 0.0722 262.42);
+
+  --color-green-50: oklch(97.46% 0.0179 142.82);
+  --color-green-100: oklch(94.88% 0.0366 144.03);
+  --color-green-200: oklch(91.45% 0.0667 143.69);
+  --color-green-300: oklch(88.83% 0.0894 142.9);
+  --color-green-400: oklch(85.77% 0.1092 142.72);
+  --color-green-500: oklch(62.5% 0.1772 140.44);
+  --color-green-600: oklch(54.63% 0.1542 140.53);
+  --color-green-700: oklch(46.89% 0.1281 140.54);
+  --color-green-800: oklch(40.14% 0.1032 140.7);
+  --color-green-900: oklch(34.35% 0.0823 141.41);
+  --color-green-950: oklch(24.15% 0.0557 142.19);
+
+  --color-sapphire-50: oklch(97.51% 0.0128 221.42);
+  --color-sapphire-100: oklch(94.54% 0.0253 225.31);
+  --color-sapphire-200: oklch(90.29% 0.0453 225.26);
+  --color-sapphire-300: oklch(84.92% 0.0726 225.94);
+  --color-sapphire-400: oklch(79.06% 0.0965 228.65);
+  --color-sapphire-500: oklch(64.77% 0.1068 212.89);
+  --color-sapphire-600: oklch(56.55% 0.0926 212.45);
+  --color-sapphire-700: oklch(48.72% 0.0788 212.78);
+  --color-sapphire-800: oklch(41.88% 0.0662 212.62);
+  --color-sapphire-900: oklch(36.15% 0.0558 213.12);
+  --color-sapphire-950: oklch(26.5% 0.0393 214.58);
+
+  --color-yellow-50: oklch(98.55% 0.0138 88.68);
+  --color-yellow-100: oklch(96.59% 0.032 87.29);
+  --color-yellow-200: oklch(93.98% 0.0536 84.54);
+  --color-yellow-300: oklch(91.67% 0.0721 83.16);
+  --color-yellow-400: oklch(91.93% 0.0704 86.53);
+  --color-yellow-500: oklch(71.4% 0.1494 67.78);
+  --color-yellow-600: oklch(63.03% 0.1344 65.98);
+  --color-yellow-700: oklch(53.42% 0.1128 64.78);
+  --color-yellow-800: oklch(45.53% 0.0934 64.42);
+  --color-yellow-900: oklch(39.68% 0.0779 65.32);
+  --color-yellow-950: oklch(27.44% 0.051 66.99);
+
+  --color-red-50: oklch(96.7% 0.0156 2.67);
+  --color-red-100: oklch(93.24% 0.0332 1.41);
+  --color-red-200: oklch(88.29% 0.0586 2.33);
+  --color-red-300: oklch(81.61% 0.0956 3.66);
+  --color-red-400: oklch(75.56% 0.1297 2.76);
+  --color-red-500: oklch(55.05% 0.2155 19.81);
+  --color-red-600: oklch(48.91% 0.1909 19.59);
+  --color-red-700: oklch(41.75% 0.1598 17.54);
+  --color-red-800: oklch(36.04% 0.1341 14.65);
+  --color-red-900: oklch(31.67% 0.1134 12.17);
+  --color-red-950: oklch(22.4% 0.0765 13.03);
+
+  --color-slate-50: oklch(95.78% 0.0058 264.53);
+  --color-slate-100: oklch(93.35% 0.0087 264.52);
+  --color-slate-200: oklch(85.75% 0.0145 268.48);
+  --color-slate-300: oklch(80.83% 0.0174 271.2);
+  --color-slate-400: oklch(70.77% 0.0237 274.6);
+  --color-slate-500: oklch(60.09% 0.0305 278.69);
+  --color-slate-600: oklch(49.2% 0.0385 279.3);
+  --color-slate-700: oklch(43.55% 0.043 279.33);
+  --color-slate-800: oklch(32.4% 0.0319 281.98);
+  --color-slate-900: oklch(24.29% 0.0304 283.91);
+  --color-slate-950: oklch(18.28% 0.0204 284.2);
+}
+
+:root {
+  --ui-radius: 0.5rem;
 }

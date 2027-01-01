@@ -1,3 +1,7 @@
 <template>
-  <div>About me</div>
+  <UMain>
+    <UContainer>
+      <div>About me</div>
+    </UContainer>
+  </UMain>
 </template>

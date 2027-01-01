@@ -22,11 +22,9 @@ const year = new Date().getFullYear();
 
 <template>
   <div>
-    <UHeader>
+    <UHeader title="Chien Vo Quang">
       <template #title>
-        <NuxtLink to="/" aria-label="Chien Vo Quang home">
-          <PageLogo />
-        </NuxtLink>
+        <PageLogo />
       </template>
 
       <UNavigationMenu :items="navigationItems" variant="link" />
@@ -49,13 +47,7 @@ const year = new Date().getFullYear();
     <slot />
 
     <USeparator type="dashed" class="h-px">
-      <UColorModeImage
-        light="/images/logo-dark.svg"
-        dark="/images/logo-light.svg"
-        width="32"
-        height="32"
-        class="size-8 shrink-0"
-      />
+      <PageLogo />
     </USeparator>
 
     <UFooter>

@@ -15,6 +15,6 @@ socials:
     href: https://x.com/2giosangmitom
 ---
 
-My name is Chien Vo Quang. I am a software engineer and data engineer from Hue, Vietnam. My interests span web, blockchain, AI, and game development. I enjoy understanding how things work, experimenting with new ideas, and choosing the right tools for the job.
+I'm Chien, a software and data engineer from Hue, Vietnam. I build useful software with a no-nonsense approach, and value simple, reliable solutions that are easy to maintain.
 
-I enjoy maintaining and frequently contributing to open source, I am maintaining some Neovim plugins.
+I'm interested in web development, blockchain, AI, and game development. I enjoy understanding how things work, testing ideas, and choosing tools that fit the problem. I also contribute to open source and maintain Neovim plugins.

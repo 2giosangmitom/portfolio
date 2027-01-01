@@ -24,6 +24,7 @@
   "devDependencies": {
     "@iconify-json/lucide": "^1.2.170",
     "@iconify-json/simple-icons": "^1.2.108",
+    "@iconify-json/thesvg-color": "^1.2.43",
     "@nuxt/eslint": "^1.17.0",
     "eslint": "^10.17.0",
     "eslint-plugin-better-tailwindcss": "^4.12.0",

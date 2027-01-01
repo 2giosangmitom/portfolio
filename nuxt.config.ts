@@ -9,6 +9,11 @@ export default defineNuxtConfig({
   ui: {
     eslint: true,
   },
+  icon: {
+    serverBundle: {
+      collections: ["lucide", "simple-icons", "thesvg-color"],
+    },
+  },
   app: {
     head: {
       link: [{ rel: "icon", type: "image/svg+xml", href: "/favicon.svg" }],

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 useSeoMeta({
-  titleTemplate: "%s - Vo Quang Chien",
+  titleTemplate: "%s - Chien Vo Quang"
 });
 </script>
 

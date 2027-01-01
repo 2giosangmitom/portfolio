@@ -1,5 +1,15 @@
 <template>
-  <main>
+  <div>
+    <UHeader>
+      <template #title>
+        <PageLogo />
+      </template>
+
+      <template #right>
+        <UColorModeButton />
+      </template>
+    </UHeader>
     <slot />
-  </main>
+    <UFooter></UFooter>
+  </div>
 </template>

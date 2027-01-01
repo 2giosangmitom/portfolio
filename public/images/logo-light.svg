@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Chien Vo Quang logo">
+  <title>Chien Vo Quang</title>
+  <!-- Light glyph for dark backgrounds -->
+  <polyline points="352.5,165.5 262,128 171.5,165.5 134,256 171.5,346.5 262,384 352.5,346.5"
+            fill="none" stroke="#F3EFE6" stroke-width="68"
+            stroke-linejoin="miter" stroke-linecap="square"/>
+  <rect x="366" y="233" width="46" height="46" rx="8" fill="#FF5C28"/>
+</svg>

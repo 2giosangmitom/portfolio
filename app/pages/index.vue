@@ -1,3 +1,9 @@
+<script setup lang="ts">
+useSeoMeta({
+  title: "Home",
+});
+</script>
+
 <template>
-  <div class="text-red-500">This is index page.</div>
+  <div class="text-error">This is index page.</div>
 </template>

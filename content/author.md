@@ -1,5 +1,8 @@
 ---
 name: Chien Vo Quang
+role: Software & data engineer
+location: Hue, Vietnam
+github: 2giosangmitom
 socials:
   - name: GitHub
     icon: simple-icons:github
@@ -14,7 +17,6 @@ socials:
     icon: simple-icons:x
     href: https://x.com/2giosangmitom
 ---
+I'm Chien, a software and data engineer from Hue, Vietnam. I work across web development and data, building practical software with a focus on simple, reliable solutions — the kind you can still understand a year later, at 2 a.m., under pressure.
 
-I'm Chien, a software and data engineer from Hue, Vietnam. I build useful software with a no-nonsense approach, and value simple, reliable solutions that are easy to maintain.
-
-I'm interested in web development, blockchain, AI, and game development. I enjoy understanding how things work, testing ideas, and choosing tools that fit the problem. I also contribute to open source and maintain Neovim plugins.
+I like understanding how tools work underneath, testing ideas before adding complexity, and choosing the right tool for the problem instead of forcing the fashionable one. A large part of my open-source work is Neovim plugins: small tools for the editor I live in. My other interests include blockchain, AI, and game development.

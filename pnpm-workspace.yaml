@@ -1,2 +1,6 @@
 allowBuilds:
   vue-demi: false
+
+update:
+  ignoreDeps:
+    - typescript

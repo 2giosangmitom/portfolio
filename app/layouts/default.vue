@@ -5,9 +5,9 @@ const { data: author } = await useAsyncData("author", () => queryCollection("aut
 const route = useRoute();
 
 const siteLinks = [
-  { label: "About", to: "/about" },
-  { label: "Posts", to: "/posts" },
-  { label: "Projects", to: "/projects" },
+  { label: "Projects", to: "/projects", icon: "i-lucide-folder-git-2" },
+  { label: "Writing", to: "/posts", icon: "i-lucide-pen-line" },
+  { label: "About", to: "/about", icon: "i-lucide-user" },
 ];
 
 const navigationItems = computed<NavigationMenuItem[]>(() =>
@@ -18,29 +18,45 @@ const navigationItems = computed<NavigationMenuItem[]>(() =>
 );
 
 const year = new Date().getFullYear();
+
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
 </script>
 
 <template>
   <div>
-    <UHeader title="Chien Vo Quang">
+    <UHeader>
       <template #title>
-        <PageLogo />
+        <ULink to="/" class="flex items-center gap-2.5" aria-label="Chien Vo Quang — home">
+          <PageLogo />
+          <span class="font-display text-lg leading-none font-semibold text-highlighted">
+            Chien Vo Quang
+          </span>
+          <UBadge color="neutral" variant="subtle" size="sm" class="ms-1 hidden sm:inline-flex">
+            Hue, VN
+          </UBadge>
+        </ULink>
       </template>
 
-      <UNavigationMenu :items="navigationItems" variant="link" />
+      <nav aria-label="Primary navigation">
+        <UNavigationMenu :items="navigationItems" />
+      </nav>
 
       <template #right>
-        <UTooltip text="Search posts">
-          <UContentSearchButton />
-        </UTooltip>
-
-        <UTooltip text="Toggle color mode">
-          <UColorModeButton />
-        </UTooltip>
+        <UContentSearchButton color="neutral" variant="ghost" collapsed tooltip />
+        <UColorModeButton color="neutral" variant="ghost" />
       </template>
 
       <template #body>
-        <UNavigationMenu :items="navigationItems" orientation="vertical" class="-mx-2.5" />
+        <nav aria-label="Mobile navigation">
+          <UNavigationMenu :items="navigationItems" orientation="vertical" class="-mx-2.5" />
+        </nav>
+        <USeparator class="my-4" />
+        <p class="text-sm text-muted">
+          Software &amp; data engineer from Hue, Vietnam. Neovim plugins, open source, and notes on
+          building small tools well.
+        </p>
       </template>
     </UHeader>
 
@@ -52,11 +68,35 @@ const year = new Date().getFullYear();
 
     <UFooter>
       <template #left>
-        <p class="text-muted text-sm">&copy; {{ year }} {{ author?.name }}</p>
+        <div class="flex flex-col items-center gap-1 lg:items-start">
+          <p class="text-sm text-toned">
+            &copy; {{ year }} {{ author?.name ?? "Chien Vo Quang" }}
+          </p>
+          <p class="text-xs text-dimmed">Built with Nuxt &amp; Nuxt UI. No tracking, no noise.</p>
+        </div>
+      </template>
+
+      <template #default>
+        <nav aria-label="Footer navigation" class="flex items-center gap-1">
+          <UButton
+            v-for="link in siteLinks"
+            :key="link.to"
+            :to="link.to"
+            :label="link.label"
+            :icon="link.icon"
+            color="neutral"
+            variant="ghost"
+            size="sm"
+          />
+        </nav>
       </template>
 
       <template #right>
-        <UTooltip v-for="social in author?.socials ?? []" :key="social.name" :text="social.name">
+        <UTooltip
+          v-for="social in author?.socials ?? []"
+          :key="social.name"
+          :text="social.name"
+        >
           <UButton
             color="neutral"
             variant="ghost"
@@ -65,6 +105,15 @@ const year = new Date().getFullYear();
             rel="noopener noreferrer"
             :icon="social.icon"
             :aria-label="social.name"
+          />
+        </UTooltip>
+        <UTooltip text="Back to top">
+          <UButton
+            color="neutral"
+            variant="soft"
+            icon="i-lucide-arrow-up"
+            aria-label="Back to top"
+            @click="scrollToTop"
           />
         </UTooltip>
       </template>

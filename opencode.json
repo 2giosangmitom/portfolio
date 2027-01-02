@@ -1,0 +1,10 @@
+{
+  "mcp": {
+    "servers": {
+      "nuxt-ui": {
+        "type": "remote",
+        "url": "https://ui.nuxt.com/mcp"
+      }
+    }
+  }
+}

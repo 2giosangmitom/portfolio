@@ -1,4 +1,5 @@
-import { defineContentConfig, defineCollection, z } from "@nuxt/content";
+import { defineContentConfig, defineCollection } from "@nuxt/content";
+import { z } from "zod";
 
 export default defineContentConfig({
   collections: {
@@ -22,7 +23,7 @@ export default defineContentConfig({
             title: z.string(),
             description: z.string(),
             category: z.string(),
-            url: z.string().url(),
+            url: z.url(),
             language: z.string().optional(),
           }),
         ),
@@ -75,7 +76,7 @@ export default defineContentConfig({
             z.object({
               name: z.string(),
               icon: z.string(),
-              href: z.string().url(),
+              href: z.url(),
             }),
           )
           .min(1),

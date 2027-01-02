@@ -18,7 +18,7 @@ return {
 }
 ```
 
-Every tool the editor needs — language servers, formatters, debuggers, runtimes — comes from [mise](https://mise.jdx.dev), the version manager I already use for everything else on this machine. This is not a purist stance. It started as a practical one: I kept installing the same Node and Java versions twice, once for my shell and once inside the editor, and neither copy knew about the other. One of them was always stale.
+Every tool the editor needs — language servers, formatters, debuggers, runtimes — comes from [mise](https://mise.jdx.dev), the version manager I already use for everything else on this machine. I made the switch because I kept installing Node and Java twice, once for my shell and once inside the editor. The copies didn't know about each other, and one was always stale.
 
 ## One inventory for the whole machine
 
@@ -54,7 +54,7 @@ Running `mise install` on a fresh machine reproduces all of it. The editor is ne
 
 ## The 15-line glue
 
-Mason's real convenience was never installing things. It was knowing where things were installed. Plugins constantly need a server's install path: for a TypeScript plugin location, a debug adapter entry point, a Java extension bundle. With mise, that question has a command-line answer, so the glue is a small helper in my config (`lua/config/mise.lua`):
+Mason made it easy for plugins to find installed tools. Plugins need paths to things like the TypeScript plugin, a debug adapter, or a Java extension bundle. Mise can provide those paths on the command line, so I added a small helper to my config (`lua/config/mise.lua`):
 
 ```lua
 local M = {}
@@ -96,7 +96,7 @@ LazyVim.extend(opts.servers.vtsls, 'settings.vtsls.tsserver.globalPlugins', {
 
 Three things happen here. `vue` joins vtsls's filetypes so the server attaches to single-file components at all. The plugin is registered as a global plugin with the language server's install directory resolved through mise — the `npm:@vue/language-server` package is installed by mise, so its `node_modules/@vue/language-server` directory is where the plugin actually lives. And `enableForWorkspaceTypeScriptVersions` lets the plugin load against whatever TypeScript version the project itself declares, which is what stops the classic "Volar version mismatch" errors when a project pins an older TypeScript.
 
-Around that core, the rest of the Vue setup is deliberately boring: Tree-sitter gets `vue`, `css`, and `scss` parsers added to its ensure-installed list, the Tailwind extra gives me the Tailwind language server (also from mise), and `vue_ls` is registered as its own server. Formatting for Vue files goes through the same oxfmt setup I use for Markdown and TOML. The pattern to notice is that none of these pieces know how the tool got onto the machine. They only know how to ask mise where it is.
+Around that core, the rest of the Vue setup is deliberately boring: Tree-sitter gets `vue`, `css`, and `scss` parsers added to its ensure-installed list, the Tailwind extra gives me the Tailwind language server (also from mise), and `vue_ls` is registered as its own server. Formatting for Vue files goes through the same oxfmt setup I use for Markdown and TOML. Each plugin asks mise for the tool path; none needs to know how mise installed it.
 
 ## Java and Spring Boot, the hard case
 
@@ -121,8 +121,8 @@ Debugging hooks into the same bundles: when the debug extension resolved success
 
 ## What LazyVim carries
 
-Underneath all of this the LazyVim configuration itself is unremarkable, which is the point. The extras are languages (clangd, docker, java, json, markdown, python, rust, tailwind, typescript with oxc and vtsls, yaml), linting via the ESLint extra, DAP core, overseer for tasks, inc-rename, mini-surround, the dot and mini-hipatterns utilities, and both AI extras — Copilot native and Sidekick. Completion is blink.cmp with rounded borders on menus and signature help. Noice gets the LSP doc border and incremental rename presets. The shell inside the editor is fish. Python's server is `ty`, set globally in options. My own plugins, sqmeow and nightfall, load in dev mode directly from `~/Projects`, so the config I run is the same code I publish.
+The rest of my LazyVim setup is familiar: language extras for clangd, docker, java, json, markdown, python, rust, tailwind, typescript with oxc and vtsls, and yaml; linting via the ESLint extra; DAP core; overseer for tasks; inc-rename; mini-surround; the dot and mini-hipatterns utilities; and both AI extras, Copilot native and Sidekick. Completion is blink.cmp with rounded borders on menus and signature help. Noice gets the LSP doc border and incremental rename presets. The shell inside the editor is fish. Python's server is `ty`, set globally in options. My own plugins, sqmeow and nightfall, load in dev mode directly from `~/Projects`, so the config I run is the same code I publish.
 
-## The trade, honestly
+## The trade-off
 
 The cost is upfront wiring. Every new tool means an entry in the mise config and, occasionally, a few lines of Lua to locate it — the Java extension bundles are the extreme case, and I would not pretend that file is pretty. The gain is that the editor stopped being a special environment with its own private toolchain. One inventory, one version of each tool, working identically in the terminal and in buffers, reproducible from the dotfiles on a new machine with a single command. For a setup I carry between machines and debug at odd hours, that trade is worth it every time.

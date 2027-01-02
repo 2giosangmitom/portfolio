@@ -67,7 +67,7 @@ function scrollToTop() {
       <template #left>
         <div class="flex flex-col items-center gap-1 lg:items-start">
           <p class="text-sm text-toned">&copy; {{ year }} {{ author?.name ?? "Chien Vo Quang" }}</p>
-          <p class="text-xs text-dimmed">Built with Nuxt &amp; Nuxt UI. No tracking, no noise.</p>
+          <p class="text-xs text-dimmed">Built with Nuxt &amp; Nuxt UI. No tracking.</p>
         </div>
       </template>
 

@@ -63,7 +63,7 @@ const stack = [
     <UPageHero
       v-if="author"
       :title="author.name"
-      description="I'm Chien, a software engineer from Hue, Vietnam. I work across data engineering, blockchain and Web3, and AI, mostly on tools other engineers have to live with. After hours I build Neovim plugins and small games, and occasionally write down what they taught me."
+      description="I'm Chien, a software engineer in Hue, Vietnam. I work on data systems, blockchain, and AI, and build Neovim plugins and small games after hours. I write about what I learn along the way."
       :links="links"
       orientation="horizontal"
     >
@@ -90,7 +90,7 @@ const stack = [
     <UPageSection
       v-if="featuredProjects.length"
       title="Selected work"
-      description="Open source plugins I built for the editor I live in."
+      description="Open-source plugins for Neovim, the editor I use every day."
       :links="[
         {
           label: 'All projects',
@@ -123,7 +123,7 @@ const stack = [
       <UBlogPosts :posts="blogPosts" />
     </UPageSection>
 
-    <UPageSection title="Proof of work" description="Every public contribution, year by year.">
+    <UPageSection title="GitHub activity" description="Contributions by year.">
       <GitHubContributions />
     </UPageSection>
   </UMain>

@@ -18,8 +18,8 @@ socials:
     href: https://x.com/2giosangmitom
 ---
 
-I'm Chien, a software engineer based in Hue, Vietnam. Most of my work sits where data meets product: pipelines, internal tools, and web apps that other people have to live with long after I ship them.
+I'm Chien, a software engineer in Hue, Vietnam. I work on data pipelines, internal tools, and web apps—the kind people keep using after launch.
 
-Outside client work I build open-source tools for Neovim, the editor where I spend most of my hours. I tend to pick problems I can feel in my own workflow first, then shape them into something small enough to maintain alone.
+I also build open-source tools for Neovim, the editor I use most. I start with problems in my own workflow and keep each project small enough to maintain on my own.
 
-The fields above are the ones I keep coming back to. Some pay the bills, one is just for fun. All of them ask the same question from a different angle: how do you build a system other people can trust, extend, and actually enjoy using? I write about that here.
+My work spans data, blockchain, and AI; Neovim is for fun. I write here about what I build and what I learn along the way.

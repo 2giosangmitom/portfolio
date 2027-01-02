@@ -9,8 +9,7 @@ export default defineAppConfig({
       error: "red",
       neutral: "stone",
     },
-    // Serif display face for titles, set once here instead of per page.
-    // Spacing stays at Nuxt UI defaults — sections breathe on their own.
+    // Use the display face for page and section titles.
     pageHero: {
       slots: {
         title: "font-display",
@@ -30,7 +29,7 @@ export default defineAppConfig({
     },
     contentSurround: {
       slots: {
-        // Long post titles wrap instead of truncating mid-word.
+        // Allow long post titles to wrap across words.
         linkTitle: "text-wrap whitespace-normal",
       },
     },

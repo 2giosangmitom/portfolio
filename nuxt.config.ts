@@ -48,9 +48,8 @@ export default defineNuxtConfig({
   app: {
     head: {
       meta: [{ name: "viewport", content: "width=device-width, initial-scale=1" }],
-      // Fonts are declared in @theme (app/assets/css/main.css) and self-hosted
-      // by @nuxt/fonts — which is why the previous config, naming fonts that
-      // nothing ever loaded, rendered everything in fallback system fonts.
+      // @theme declares the fonts; @nuxt/fonts loads them. The previous config
+      // only named fonts, so pages fell back to system fonts.
       link: [{ rel: "icon", type: "image/svg+xml", href: "/favicon.svg" }],
     },
   },

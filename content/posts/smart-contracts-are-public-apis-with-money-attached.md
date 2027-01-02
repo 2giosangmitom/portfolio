@@ -43,7 +43,7 @@ contract Vault {
 
 It looks innocent enough. Check the balance, send the ether, update the ledger. The bug is in that order. When the ether lands, a contract account gets control back through its `receive` or `fallback` function, _before_ the line that zeroes the balance runs. A malicious receiver calls `withdraw()` again inside that callback, the balance still shows the full amount, and the contract pays out a second time. A third call pays a third time. The contract drains one reentrant call at a time, legally, in a single transaction, until its balance hits zero or the attacker runs out of gas.
 
-Here is the attacker, in full. It is short enough to fit on a napkin, which is exactly the problem:
+The attacker fits in a few lines:
 
 ```solidity
 contract Attacker {
@@ -66,11 +66,11 @@ contract Attacker {
 }
 ```
 
-Nothing about this requires cleverness. The fallback does the only thing a fallback can do: call back. Every contract that sends ether before updating its own state is offering this callback on a plate. The infamous version of this bug emptied the DAO in 2016, and the pattern still shows up in audits today because the vulnerable ordering _reads_ naturally. Checks, interaction, bookkeeping feels like the order a human would narrate the operation. The EVM does not care about narration.
+The fallback only needs to call back. Any contract that sends ether before updating its state allows that callback. This bug drained The DAO in 2016, and auditors still find it because the vulnerable order—check, interact, update—sounds natural. The EVM doesn't care how we tell the story.
 
 ## Checks, effects, interactions
 
-The fix is a ordering rule people call checks-effects-interactions. Do your checks, apply your state changes, then interact with the outside world last.
+The fix is an ordering rule called checks-effects-interactions: check first, update state next, and call external code last.
 
 ```solidity
 function withdraw() external {
@@ -85,17 +85,15 @@ function withdraw() external {
 
 Now the reentrant call finds a zero balance and reverts. The state change is already committed before any external code runs, so there is nothing left to steal. I now write that ordering into every function before I write anything else, the same way I would check authentication before a handler body in a web service. It stops being a rule you remember and becomes the shape of the code.
 
-Two supporting habits matter as much as the ordering. First, after a low-level `call`, check the returned boolean — `transfer` and `send` look friendlier but carry a 2300 gas stipend that breaks contract wallets receiving funds, which is its own class of bug. Second, know when a reentrancy guard (`nonReentrant` from OpenZeppelin) is the right belt on top of the braces: for functions that genuinely need cross-contract calls mid-operation, like some DeFi compositions, ordering alone does not cover you, and a mutex around the non-view functions is cheap insurance.
+Two other habits help. Check the boolean returned by a low-level `call`; `transfer` and `send` impose a 2300 gas stipend, which can break contract wallets receiving funds. A reentrancy guard (`nonReentrant` from OpenZeppelin) can help when a function needs to call another contract mid-operation. In those cases, ordering alone may not be enough.
 
 ## Designing for callers you cannot see
 
-A few habits fall out of treating a contract as a public API.
+Treat errors as messages to the people debugging your contract. `require(ok, "Vault: transfer failed")` costs gas, but helps explain a failure. Keep messages short, prefix them consistently, and don't revert with an empty string.
 
-Your errors are messages to strangers. `require(ok, "Vault: transfer failed")` costs gas to store and genuinely helps whoever is debugging at midnight. Keep them short, prefix them consistently, and never revert with an empty string out of laziness.
+Events act as access logs. Indexers and users rely on them to reconstruct what happened. You cannot add a missing event after deployment, so emit the events callers need and index fields they will query; the `indexed sender` above lets a subgraph filter by depositor.
 
-Your events are your access logs. Indexed event fields are how indexers and users reconstruct what happened, and since you cannot patch the contract later, a missing event is a permanent blind spot. Emit early, emit generously, and index the fields people will actually query (the `indexed sender` above is what makes a subgraph filter by depositor possible at all).
-
-Every public function will be called fuzzily. Someone will call it with the contract itself as sender, in the middle of another contract's execution, at the worst possible block. If a call sequence only makes sense in your head, it does not make sense. I test this way on purpose now, with Foundry: a malicious receiver contract whose whole job is to reenter, a fuzz test that throws random callers and amounts at `deposit`/`withdraw`, and invariant tests asserting the one property that matters — the sum of balances never exceeds the contract's ether balance.
+Assume callers will invoke public functions in unexpected sequences: with the contract itself as sender, during another contract's execution, or at an awkward point in a block. I test those cases with Foundry: a receiver that reenters, fuzz tests with random callers and amounts for `deposit` and `withdraw`, and an invariant that balances never exceed the contract's ether balance.
 
 ```solidity
 function testAttackerCannotReenter() public {
@@ -108,14 +106,14 @@ function testAttackerCannotReenter() public {
 
 That test has caught two real bugs so far, both ordering mistakes I would have sworn were impossible while writing the code. Writing the attacker first, before the fix, is the habit that generalizes: the fastest way to understand checks-effects-interactions is to watch it fail without the ordering.
 
-Access control deserves its own paragraph because it is where public APIs get embarrassing. The moment a contract has an owner-only function — pause, sweep, upgrade — that function is the most attacked surface you own. The defaults I reach for now: `Ownable2Step` instead of the single-step version, so a typo'd ownership transfer does not brick the contract; a timelock in front of anything that can move money out; and no `selfdestruct` lying around waiting for a creative caller. None of this is exotic. It is the contract equivalent of not shipping an unauthenticated admin endpoint.
+Owner-only functions such as pause, sweep, and upgrade attract attackers. I use `Ownable2Step` so a typo in an ownership transfer won't brick the contract, put a timelock in front of anything that can move money, and avoid leaving `selfdestruct` available. These are the contract equivalent of protecting an admin endpoint.
 
-Storage is the last place where web habits mislead. Every storage slot costs gas to write and refunds a little on clear, which makes struct packing a real optimization in hot paths — two values that fit in one 32-byte slot should share it — and makes public state variables an explicit decision, since they generate getter functions anyone can call. None of this shows up in a TypeScript service. All of it shows up on a gas bill.
+Storage costs gas to write and refunds a little when cleared. In hot paths, pack values that fit in one 32-byte slot. Remember that public state variables generate getter functions anyone can call. These costs don't come up in a TypeScript service; they show up on the gas bill.
 
 ## Immutability is the real constraint
 
-The part people underestimate is not security. It is that deployment is forever. There is no redeploy with a fix and a migration window. Proxy upgrade patterns exist, and they trade the permanence away for a trusted admin key, which is its own argument with your users: either the contract is immutable and a bug is forever, or it is upgradeable and someone holds a key that could rewrite the rules overnight. There is no third option, only a choice about which failure mode you can defend.
+The bigger constraint is permanence: deployment is forever. There is no redeploy with a fix and a migration window. Proxy upgrade patterns exist, and they trade the permanence away for a trusted admin key, which is its own argument with your users: either the contract is immutable and a bug is forever, or it is upgradeable and someone holds a key that could rewrite the rules overnight. There is no third option, only a choice about which failure mode you can defend.
 
-So I write contracts the way I wish I wrote everything: small surface, no cleverness in the hot path, state transitions boring enough to explain from memory. If a function needs a paragraph to explain why it is safe, it is probably not.
+I keep contracts small, avoid cleverness in hot paths, and make state transitions easy to explain. If I need a paragraph to explain why a function is safe, I simplify it.
 
-The escrow contract ended up at about a hundred lines. The test file is three times that. On this stack, that ratio is not overhead. It is the product.
+The escrow contract is about a hundred lines. The test file is three times longer.

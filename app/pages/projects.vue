@@ -23,7 +23,7 @@ useSeoMeta({
       <UPage>
         <UPageHeader
           title="Projects"
-          description="Tools I built for myself first, then tidied up enough to share. Most of them live inside Neovim, the editor where I spend most of my working hours."
+          description="Tools I built for my own workflow and then shared. Most are Neovim plugins."
           :links="[
             {
               label: 'GitHub profile',
@@ -72,7 +72,7 @@ useSeoMeta({
             v-else
             icon="i-lucide-folder-git-2"
             title="No projects listed yet"
-            description="Projects will appear here once they are added to content/projects.yaml."
+            description="No projects are available right now."
           />
         </UPageBody>
       </UPage>

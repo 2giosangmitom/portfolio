@@ -45,7 +45,7 @@ useSeoMeta({
     <UPageSection
       v-if="about?.interests?.length"
       title="What I work on"
-      description="The fields I keep coming back to. Some pay the bills. Games are purely for fun."
+      description="Data, web development, blockchain, AI, and games."
     >
       <UPageGrid>
         <UPageFeature
@@ -62,7 +62,7 @@ useSeoMeta({
     <UPageSection
       v-if="projectData?.projects.length"
       title="Things I maintain"
-      description="Plugins for the editor I use every day, kept small enough to maintain alone."
+      description="Neovim plugins I maintain alongside my day-to-day work."
       :links="[
         {
           label: 'All projects',
@@ -85,7 +85,7 @@ useSeoMeta({
     <UPageSection
       v-if="about?.techStack?.length"
       title="Tech stack"
-      description="What I reach for most days. The list changes; the questions I ask of a tool do not."
+      description="Languages and tools I use regularly."
     >
       <UPageGrid :ui="{ base: 'sm:grid-cols-2 lg:grid-cols-2' }">
         <div v-for="category in about.techStack" :key="category.name">

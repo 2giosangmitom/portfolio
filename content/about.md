@@ -1,10 +1,10 @@
 ---
 title: About Me
-description: Software engineer from Hue, Vietnam. I work across data, blockchain, and AI, and spend my spare time on Neovim plugins and small games.
+description: Software engineer in Hue, Vietnam. I work on data systems, blockchain, and AI, and build Neovim plugins and small games in my spare time.
 date: 2026-12-28
 interests:
   - name: Software Development
-    note: Web apps and internal tools, mostly TypeScript and Java. I keep the stack boring on purpose so the interesting part can be the product, not the plumbing.
+    note: Web apps and internal tools, mostly in TypeScript and Java. I stick with familiar tools so I can spend more time on the product.
     icon: i-lucide-code
   - name: Blockchain & Web3
     note: Solidity contracts and the tooling around them. I like systems where the rules are enforced by code instead of by trust, and where every state change is public.
@@ -13,10 +13,10 @@ interests:
     note: LLM features in real products. Retrieval, evals, and knowing when a plain function will beat a model call that costs money on every invocation.
     icon: i-lucide-cpu
   - name: Data Engineering
-    note: "Pipelines and warehouses that stay correct as they grow. My rule of thumb is simple: the second question you ask of a dataset matters more than the first query."
+    note: "Pipelines and warehouses that stay correct as they grow. The questions people ask after the first query often expose gaps in the data."
     icon: i-lucide-database
   - name: Game Development
-    note: A hobby, done purely for fun. Small prototypes mostly, built to learn how rendering and game loops actually work under the hood.
+    note: Small prototypes for fun, and a way to learn how rendering and game loops work.
     icon: i-lucide-gamepad-2
 techStack:
   - name: Programming languages
@@ -77,10 +77,10 @@ techStack:
 
 # About Me
 
-I'm Chien, a software engineer from Hue, Vietnam. Most of my work sits where data meets product: pipelines, internal tools, and web apps that other people have to live with long after I ship them.
+I'm Chien, a software engineer in Hue, Vietnam. I work on data pipelines, internal tools, and web apps people keep using after launch.
 
-I started out building for the web, then drifted toward the data underneath it. That order matters. When you have watched a dashboard lie because a join quietly doubled its rows, you stop trusting the first plausible answer and start checking counts and looking at raw values. That habit follows me into every codebase I touch.
+I started with web development and moved toward the data behind it. I once watched a dashboard report the wrong numbers because a join doubled the rows. Now I check counts and raw values before trusting a result. I bring that habit to every codebase I work in.
 
-Living in Hue suits the way I work. It is a quiet place to build things, with no audience in the room and no pressure to perform productivity. Most of the software I am proud of was made slowly, in small pieces, by someone with time to notice where it was wrong. My working rules fit on a sticky note: start with the problem before choosing a tool, understand how the tools you rely on behave underneath, and prefer small, understandable solutions.
+Hue is a good place for me to work: quiet, with little pressure to look busy. I like building software in small steps, with time to notice what's wrong. I start with the problem, learn how the tools behave, and keep solutions small enough to understand.
 
-When I am not shipping client work, I am usually inside Neovim building the plugins I wish existed, or prototyping a small game for no reason beyond wanting to see if I can. Blockchain and AI keep pulling at the same thread from opposite ends. I write about both here, usually with code.
+After client work, I build Neovim plugins or prototype small games. I write about those projects, along with blockchain and AI, here.

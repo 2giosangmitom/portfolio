@@ -1,6 +1,6 @@
 projects:
   - title: sqmeow.nvim
-    description: A lightweight database client inside Neovim for browsing, querying, filtering, sorting, and editing data — without leaving the editor you already live in.
+    description: A database client for Neovim. Browse, query, filter, sort, and edit data without leaving the editor.
     category: Neovim
     language: Lua
     url: https://github.com/2giosangmitom/sqmeow.nvim

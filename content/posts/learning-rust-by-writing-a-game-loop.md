@@ -8,9 +8,9 @@ tags:
   - learning
 ---
 
-I keep a hobby project that does almost nothing: a square moves when you press arrow keys. It has been the square for months. The project is not the point. The point is having a reason to write Rust badly, in small pieces, against a domain where mistakes are visible on screen a frame later.
+I keep a hobby project where a square moves when you press the arrow keys. It's been the square for months. It gives me a place to write Rust badly, in small steps, and see my mistakes on screen a frame later.
 
-A game loop turns out to be a strict teacher. It runs sixty times a second and forgives nothing about how you structure your state.
+A game loop exposes every mistake in how you structure state, sixty times a second.
 
 ## The timestep is the whole design
 
@@ -71,6 +71,6 @@ That lesson has since improved my Java and TypeScript more than I expected. I as
 
 ## What the square taught me
 
-The square still moves with arrow keys. It now does so at a constant speed on any monitor I own, steps its simulation at a fixed rate, interpolates rendering between steps, and stores entities in a way I can explain without hand-waving. That is the entire feature list, and it took real design to get a screenful of nothing this solid.
+The square still moves with the arrow keys. It moves at a constant speed on every monitor I own, simulates at a fixed rate, and renders between steps. Its entities are stored in a way I can explain. That's the whole feature list, and getting it right took more design than the empty screen suggests.
 
-Small games are underrated teachers because the feedback is physical. A frame hitches and you see it. A timestep bug and the square accelerates like it owes you money. No test suite I have written gives feedback that honest. If you are learning a language, give it a loop that runs sixty times a second and refuses to lie to you.
+A frame hitch is visible. A timestep bug makes the square accelerate like it owes you money. The screen tells me when I've got it wrong before a test does.

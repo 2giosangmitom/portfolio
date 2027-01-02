@@ -52,7 +52,7 @@ function resetFilters() {
       <UPage>
         <UPageHeader
           title="Writing"
-          description="Technical notes, mostly. Smart contracts, retrieval pipelines, a Rust game loop, and how my editor is wired."
+          description="Notes on smart contracts, retrieval pipelines, Rust, and my Neovim setup."
         />
 
         <UPageBody>
@@ -101,7 +101,7 @@ function resetFilters() {
             v-else
             icon="i-lucide-pen-line"
             title="Nothing published yet"
-            description="New notes are being written. Check back soon."
+            description="No posts are available right now."
           />
         </UPageBody>
       </UPage>

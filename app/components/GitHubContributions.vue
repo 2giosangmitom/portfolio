@@ -113,7 +113,7 @@ const ghostWeeks = computed<Week[]>(() =>
   Array.from({ length: fittedColumns.value }, () => Array<null>(7).fill(null)),
 );
 
-// Sweep cells in column by column whenever a year finishes loading.
+// Animate the cells after a year loads.
 const gridRef = ref<HTMLElement>();
 watch(
   () => [activity.value?.year, status.value] as const,
@@ -157,7 +157,7 @@ function onCellEnter(day: ContributionDay, event: PointerEvent) {
         {{ total.toLocaleString() }} contributions in {{ activity?.year }}
       </p>
 
-      <!-- Ghost grid: same footprint as the real one, so switching years never shifts layout. -->
+      <!-- Match the real grid's size while switching years to prevent layout shifts. -->
       <div
         v-if="isLoading && !weeks.length"
         aria-hidden="true"

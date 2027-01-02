@@ -58,4 +58,10 @@ export default defineNuxtConfig({
       github: {},
     },
   },
+  routeRules: {
+    "/about": { prerender: true },
+    "/posts": { prerender: true },
+    "/posts/**": { prerender: true },
+    "/projects": { prerender: true },
+  },
 });

@@ -33,9 +33,6 @@ function scrollToTop() {
           <span class="font-display text-lg leading-none font-semibold text-highlighted">
             Chien Vo Quang
           </span>
-          <UBadge color="neutral" variant="subtle" size="sm" class="ms-1 hidden sm:inline-flex">
-            Hue, VN
-          </UBadge>
         </ULink>
       </template>
 
@@ -54,8 +51,8 @@ function scrollToTop() {
         </nav>
         <USeparator class="my-4" />
         <p class="text-sm text-muted">
-          Software &amp; data engineer from Hue, Vietnam. Neovim plugins, open source, and notes on
-          building small tools well.
+          Software engineer from Hue, Vietnam. Data, blockchain, and AI by day; Neovim plugins and
+          small games after hours.
         </p>
       </template>
     </UHeader>
@@ -69,9 +66,7 @@ function scrollToTop() {
     <UFooter>
       <template #left>
         <div class="flex flex-col items-center gap-1 lg:items-start">
-          <p class="text-sm text-toned">
-            &copy; {{ year }} {{ author?.name ?? "Chien Vo Quang" }}
-          </p>
+          <p class="text-sm text-toned">&copy; {{ year }} {{ author?.name ?? "Chien Vo Quang" }}</p>
           <p class="text-xs text-dimmed">Built with Nuxt &amp; Nuxt UI. No tracking, no noise.</p>
         </div>
       </template>
@@ -92,11 +87,7 @@ function scrollToTop() {
       </template>
 
       <template #right>
-        <UTooltip
-          v-for="social in author?.socials ?? []"
-          :key="social.name"
-          :text="social.name"
-        >
+        <UTooltip v-for="social in author?.socials ?? []" :key="social.name" :text="social.name">
           <UButton
             color="neutral"
             variant="ghost"

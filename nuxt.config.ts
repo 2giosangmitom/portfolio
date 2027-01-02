@@ -6,8 +6,39 @@ export default defineNuxtConfig({
   content: {
     experimental: { sqliteConnector: "native" },
   },
+  mdc: {
+    highlight: {
+      // Dual theme: Shiki emits CSS variables and the prose styles swap
+      // them with the color mode. `langs` replaces the default list, so
+      // it has to carry every language used in posts.
+      theme: { default: "github-light", dark: "github-dark" },
+      langs: [
+        "javascript",
+        "typescript",
+        "jsx",
+        "tsx",
+        "vue",
+        "json",
+        "yaml",
+        "bash",
+        "markdown",
+        "css",
+        "html",
+        "lua",
+        "solidity",
+        "python",
+        "rust",
+        "toml",
+      ],
+    },
+  },
   ui: {
     eslint: true,
+  },
+  runtimeConfig: {
+    // Set NUXT_GITHUB_TOKEN in the environment. The contribution calendar
+    // is a GraphQL-only field, so anonymous reads cannot reach it.
+    githubToken: "",
   },
   icon: {
     serverBundle: {

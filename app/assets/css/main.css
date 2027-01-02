@@ -25,7 +25,7 @@
 }
 
 :root {
-  --ui-radius: 0.625rem;
+  --ui-radius: 0.125rem;
   --ui-container: 72rem;
   --ui-header-height: 4rem;
   /* Shade 500 (#f25416) on white is ~3.4:1 — too light for link text and

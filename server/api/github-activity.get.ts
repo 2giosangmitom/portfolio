@@ -1,78 +1,89 @@
-import type { ForgeEvent } from "forges";
-import { github } from "forges/github";
-import { defineEventHandler } from "h3";
-import type { ContributionDay, GitHubActivity, RepositoryActivity } from "../../shared/types/github-activity";
+import { defineEventHandler, getQuery } from "h3";
+import { defineCachedFunction } from "nitro/cache";
+import type { ContributionDay, GitHubActivity } from "../../shared/types/github-activity";
+import { GITHUB_LOGIN, useGitHub } from "../utils/github";
 
-const githubLogin = "2giosangmitom";
-const githubProvider = github();
+const LEVELS = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"];
 
-async function fetchContributions(): Promise<ContributionDay[]> {
-  const response = await fetch(
-    `https://github-contributions-api.jogruber.de/v4/${githubLogin}?y=last`,
-    { signal: AbortSignal.timeout(10_000) },
-  );
+type ContributionYears = {
+  user: { contributionsCollection: { contributionYears: number[] } };
+};
 
-  if (!response.ok) return [];
-
-  const result = (await response.json()) as { contributions?: unknown };
-  if (!Array.isArray(result.contributions)) return [];
-
-  return result.contributions.flatMap((entry: unknown) => {
-    if (!entry || typeof entry !== "object") return [];
-
-    const day = entry as Record<string, unknown>;
-    if (
-      typeof day.date !== "string" ||
-      !/^\d{4}-\d{2}-\d{2}$/.test(day.date) ||
-      typeof day.count !== "number" ||
-      !Number.isFinite(day.count) ||
-      typeof day.level !== "number" ||
-      !Number.isFinite(day.level)
-    ) {
-      return [];
-    }
-
-    return [{
-      date: day.date,
-      count: Math.max(0, Math.trunc(day.count)),
-      level: Math.min(4, Math.max(0, Math.round(day.level))),
-    }];
-  });
-}
-
-function getRepositoryActivity(events: ForgeEvent[]): RepositoryActivity[] {
-  const pushes = new Map<string, RepositoryActivity>();
-
-  for (const event of events) {
-    if (event.kind !== "push" || event.isPublic === false || !event.repo) continue;
-
-    const name = `${event.repo.owner}/${event.repo.name}`;
-    const entry = pushes.get(name);
-
-    if (entry) {
-      entry.pushes++;
-    } else {
-      pushes.set(name, {
-        name,
-        href: `https://${event.repo.instance}/${name}`,
-        pushes: 1,
-      });
-    }
-  }
-
-  return [...pushes.values()].sort((a, b) => b.pushes - a.pushes).slice(0, 3);
-}
-
-export default defineEventHandler(async (): Promise<GitHubActivity> => {
-  const [contributionResult, eventResult] = await Promise.allSettled([
-    fetchContributions(),
-    githubProvider.users.events(githubLogin, { perPage: 100 }).page(),
-  ]);
-
-  return {
-    contributions:
-      contributionResult.status === "fulfilled" ? contributionResult.value : [],
-    repositories:
-      eventResult.status === "fulfilled" ? getRepositoryActivity(eventResult.value.items) : [],
+type ContributionCalendar = {
+  user: {
+    contributionsCollection: {
+      contributionCalendar: {
+        totalContributions: number;
+        weeks: {
+          contributionDays: {
+            date: string;
+            contributionCount: number;
+            contributionLevel: string;
+          }[];
+        }[];
+      };
+    };
   };
+};
+
+const getYears = defineCachedFunction(
+  async (): Promise<number[]> => {
+    const data = await useGitHub().graphql<ContributionYears>(
+      `query($login: String!) {
+        user(login: $login) {
+          contributionsCollection { contributionYears }
+        }
+      }`,
+      { login: GITHUB_LOGIN },
+    );
+    return data.user.contributionsCollection.contributionYears;
+  },
+  { name: "github-years", maxAge: 60 * 60 },
+);
+
+const getYear = defineCachedFunction(
+  async (year: number): Promise<{ total: number; days: ContributionDay[] }> => {
+    const data = await useGitHub().graphql<ContributionCalendar>(
+      `query($login: String!, $from: DateTime!, $to: DateTime!) {
+        user(login: $login) {
+          contributionsCollection(from: $from, to: $to) {
+            contributionCalendar {
+              totalContributions
+              weeks {
+                contributionDays { date contributionCount contributionLevel }
+              }
+            }
+          }
+        }
+      }`,
+      {
+        login: GITHUB_LOGIN,
+        from: `${year}-01-01T00:00:00Z`,
+        to: `${year}-12-31T23:59:59Z`,
+      },
+    );
+    const calendar = data.user.contributionsCollection.contributionCalendar;
+    return {
+      total: calendar.totalContributions,
+      days: calendar.weeks.flatMap((week) =>
+        week.contributionDays.map((day) => ({
+          date: day.date,
+          count: day.contributionCount,
+          level: Math.max(0, LEVELS.indexOf(day.contributionLevel)),
+        })),
+      ),
+    };
+  },
+  { name: "github-year", maxAge: 60 * 30 },
+);
+
+export default defineEventHandler(async (event): Promise<GitHubActivity> => {
+  const requested = Number(getQuery(event).year);
+  const years = await getYears().catch(() => [] as number[]);
+  const year = years.includes(requested) ? requested : (years[0] ?? new Date().getFullYear());
+
+  if (!years.length) return { years, year, total: 0, days: [] };
+
+  const calendar = await getYear(year).catch(() => ({ total: 0, days: [] as ContributionDay[] }));
+  return { years, year, total: calendar.total, days: calendar.days };
 });

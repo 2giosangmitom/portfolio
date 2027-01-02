@@ -9,15 +9,11 @@ export default defineAppConfig({
       error: "red",
       neutral: "stone",
     },
-    // Editorial display face for hero/page/blog titles — set once here
-    // instead of repeating `font-display` classes in every page.
+    // Serif display face for titles, set once here instead of per page.
+    // Spacing stays at Nuxt UI defaults — sections breathe on their own.
     pageHero: {
       slots: {
         title: "font-display",
-        // Default hero padding (py-24 → lg:py-40) is landing-template tall;
-        // a personal site should get to the content faster.
-        container: () =>
-          "flex flex-col lg:grid py-16 sm:py-20 lg:py-24 gap-12 sm:gap-y-16",
       },
     },
     pageHeader: {
@@ -28,6 +24,20 @@ export default defineAppConfig({
     pageSection: {
       slots: {
         title: "font-display",
+        // Slightly tighter than the default py-16 → lg:py-32.
+        container: () => "flex flex-col lg:grid py-12 sm:py-16 gap-8 sm:gap-16",
+      },
+    },
+    contentSurround: {
+      slots: {
+        // Long post titles wrap instead of truncating mid-word.
+        linkTitle: "text-wrap whitespace-normal",
+      },
+    },
+    footer: {
+      slots: {
+        // Roomier than the default py-8 lg:py-4, especially above the footer.
+        container: "pt-10 pb-8 lg:pt-12 lg:pb-10",
       },
     },
     blogPost: {
@@ -37,7 +47,8 @@ export default defineAppConfig({
     },
     card: {
       slots: {
-        root: "rounded-xl",
+        // Keep cards on the same radius token as every other component.
+        root: "rounded-[var(--ui-radius)]",
       },
     },
   },

@@ -1,41 +1,72 @@
 <script setup lang="ts">
-import type { ContentNavigationItem } from "@nuxt/content";
-
 useHead({ htmlAttrs: { lang: "en" } });
 
 useSeoMeta({
   titleTemplate: "%s - Chien Vo Quang",
   description:
-    "Personal website of Chien Vo Quang — software & data engineer from Hue, Vietnam. Neovim plugins, open source, and notes on building small tools well.",
+    "Personal website of Chien Vo Quang — software engineer from Hue, Vietnam, working across data, blockchain, and AI.",
   ogSiteName: "Chien Vo Quang",
   ogType: "website",
 });
 
-const { data: rawNavigation } = await useAsyncData("navigation", () =>
-  queryCollectionNavigation("posts"),
+const { data: author } = await useAsyncData("search-author", () =>
+  queryCollection("author").first(),
 );
-const { data: allPosts } = await useAsyncData("navigation-post-meta", () =>
-  queryCollection("posts").select("path", "draft").all(),
+const { data: posts } = await useAsyncData("search-posts", () =>
+  queryCollection("posts")
+    .select("title", "path", "description", "date")
+    .order("date", "DESC")
+    .all(),
 );
+const { status: searchStatus, search } = useSearchCollection("posts");
 
-/** In production, draft posts must not leak into ⌘K search via the navigation tree. */
-function filterDrafts(items: ContentNavigationItem[] | undefined): ContentNavigationItem[] {
-  if (import.meta.dev || !items) return items ?? [];
-  const draftPaths = new Set((allPosts.value ?? []).filter((p) => p.draft).map((p) => p.path));
-  const walk = (list: ContentNavigationItem[]): ContentNavigationItem[] =>
-    list
-      .filter((item) => !item.path || !draftPaths.has(item.path))
-      .map((item) => (item.children ? { ...item, children: walk(item.children) } : item));
-  return walk(items);
-}
-
-const navigation = computed(() => filterDrafts(rawNavigation.value));
+// With an async `search` function, UContentSearch swaps the navigation
+// group for live results, so posts go into `links` to show when idle.
+const searchLinks = computed(() => [
+  { label: "Home", icon: "i-lucide-house", to: "/", description: "Introduction and recent work" },
+  {
+    label: "Projects",
+    icon: "i-lucide-folder-git-2",
+    to: "/projects",
+    description: "Open source tools",
+  },
+  {
+    label: "Writing",
+    icon: "i-lucide-pen-line",
+    to: "/posts",
+    description: "Technical notes and essays",
+  },
+  {
+    label: "About",
+    icon: "i-lucide-user",
+    to: "/about",
+    description: "Background and fields I work in",
+  },
+  ...(posts.value ?? []).map((post) => ({
+    label: post.title,
+    icon: "i-lucide-file-text",
+    to: post.path,
+    description: post.description,
+  })),
+  ...(author.value?.socials.map((social) => ({
+    label: social.name,
+    icon: social.icon,
+    to: social.href,
+    target: "_blank" as const,
+    description: `Find me on ${social.name}`,
+  })) ?? []),
+]);
 </script>
 
 <template>
   <UApp>
     <ClientOnly>
-      <LazyUContentSearch :navigation="navigation" />
+      <LazyUContentSearch
+        :links="searchLinks"
+        :search="search"
+        :search-status="searchStatus"
+        placeholder="Search posts and pages…"
+      />
     </ClientOnly>
 
     <NuxtLayout>

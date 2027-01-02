@@ -22,11 +22,8 @@ pnpm add ai @ai-sdk/vue @comark/vue @comark/plugin-shiki
 
 ```ts [nuxt.config.ts]
 export default defineNuxtConfig({
-  modules: [
-    '@nuxt/ui',
-    '@comark/vue'
-  ]
-})
+  modules: ["@nuxt/ui", "@comark/vue"],
+});
 ```
 
 **Vue (Vite):** No module registration needed, import `Markdown` directly from `@comark/vue` and set `prose: true` in the `ui()` plugin options to enable Nuxt UI's prose components. `Markdown` has an async setup, so it needs a `<Suspense>` ancestor to render.
@@ -54,40 +51,50 @@ These examples target AI SDK v7 (`instructions`, `toUIMessageStream`).
 Using [Vercel AI Gateway](https://vercel.com/ai-gateway) (recommended):
 
 ```ts [server/api/chat.post.ts]
-import { streamText, convertToModelMessages, toUIMessageStream, createUIMessageStreamResponse } from 'ai'
+import {
+  streamText,
+  convertToModelMessages,
+  toUIMessageStream,
+  createUIMessageStreamResponse,
+} from "ai";
 
 export default defineEventHandler(async (event) => {
-  const { messages } = await readBody(event)
+  const { messages } = await readBody(event);
 
   const result = streamText({
-    model: 'anthropic/claude-sonnet-5.5',
-    instructions: 'You are a helpful assistant.',
-    messages: await convertToModelMessages(messages)
-  })
+    model: "anthropic/claude-sonnet-5.5",
+    instructions: "You are a helpful assistant.",
+    messages: await convertToModelMessages(messages),
+  });
 
-  const stream = toUIMessageStream({ stream: result.stream })
-  return createUIMessageStreamResponse({ stream })
-})
+  const stream = toUIMessageStream({ stream: result.stream });
+  return createUIMessageStreamResponse({ stream });
+});
 ```
 
 Or with a direct provider (e.g., `pnpm add @ai-sdk/openai`):
 
 ```ts [server/api/chat.post.ts]
-import { streamText, convertToModelMessages, toUIMessageStream, createUIMessageStreamResponse } from 'ai'
-import { openai } from '@ai-sdk/openai'
+import {
+  streamText,
+  convertToModelMessages,
+  toUIMessageStream,
+  createUIMessageStreamResponse,
+} from "ai";
+import { openai } from "@ai-sdk/openai";
 
 export default defineEventHandler(async (event) => {
-  const { messages } = await readBody(event)
+  const { messages } = await readBody(event);
 
   const result = streamText({
-    model: openai('gpt-5.6-luna'),
-    instructions: 'You are a helpful assistant.',
-    messages: await convertToModelMessages(messages)
-  })
+    model: openai("gpt-5.6-luna"),
+    instructions: "You are a helpful assistant.",
+    messages: await convertToModelMessages(messages),
+  });
 
-  const stream = toUIMessageStream({ stream: result.stream })
-  return createUIMessageStreamResponse({ stream })
-})
+  const stream = toUIMessageStream({ stream: result.stream });
+  return createUIMessageStreamResponse({ stream });
+});
 ```
 
 ## Component tree
@@ -106,27 +113,27 @@ UDashboardPanel
 
 ```vue [pages/chat/[id].vue]
 <script setup lang="ts">
-import { isReasoningUIPart, isTextUIPart, isToolUIPart, getToolName } from 'ai'
-import { useChat } from '@ai-sdk/vue'
-import { isPartStreaming, isToolStreaming } from '@nuxt/ui/utils/ai'
-import shiki from '@comark/plugin-shiki'
+import { isReasoningUIPart, isTextUIPart, isToolUIPart, getToolName } from "ai";
+import { useChat } from "@ai-sdk/vue";
+import { isPartStreaming, isToolStreaming } from "@nuxt/ui/utils/ai";
+import shiki from "@comark/plugin-shiki";
 
-definePageMeta({ layout: 'dashboard' })
+definePageMeta({ layout: "dashboard" });
 
-const plugins = [shiki()]
+const plugins = [shiki()];
 
-const input = ref('')
+const input = ref("");
 
 const { messages, status, error, sendMessage, stop, regenerate } = useChat({
   onError(error) {
-    console.error(error)
-  }
-})
+    console.error(error);
+  },
+});
 
 function onSubmit() {
-  if (!input.value.trim()) return
-  sendMessage({ text: input.value })
-  input.value = ''
+  if (!input.value.trim()) return;
+  sendMessage({ text: input.value });
+  input.value = "";
 }
 </script>
 

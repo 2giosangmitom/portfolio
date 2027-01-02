@@ -12,6 +12,7 @@ Vue component library built on [Reka UI](https://reka-ui.com/) + [Tailwind CSS](
 For component API details (props, slots, events, full documentation, examples), use the [Nuxt UI MCP server](https://ui.nuxt.com/docs/getting-started/ai/mcp). If it isn't configured, don't add it yourself. Point the user to [its setup guide](https://ui.nuxt.com/docs/getting-started/ai/mcp) and use the [docs](https://ui.nuxt.com/docs) in the meantime.
 
 Key MCP tools:
+
 - `search-components` — find components by name, category, or intent (no params = list all)
 - `search-composables` — find composables by name or description (no params = list all)
 - `search-icons` — search Iconify icons (defaults to `lucide`), returns `i-{prefix}-{name}` names
@@ -36,12 +37,14 @@ Based on the task, load the relevant reference files **before writing any code**
 ### Reference files
 
 **Guidelines** — design decisions and conventions:
+
 - [design-system](references/guidelines/design-system.md) — semantic colors, theming, brand customization, variants, the `ui` prop
 - [component-selection](references/guidelines/component-selection.md) — decision matrices: when to use Modal vs Slideover, Select vs SelectMenu, Toast vs Alert, etc.
 - [conventions](references/guidelines/conventions.md) — coding patterns, slot naming, items arrays, composables, keyboard shortcuts
 - [forms](references/guidelines/forms.md) — form validation, field layout, error handling, Standard Schema
 
 **Layouts** — full page structure patterns:
+
 - [landing](references/layouts/landing.md) — landing pages, blog, changelog, pricing
 - [dashboard](references/layouts/dashboard.md) — admin UI with sidebar and panels
 - [docs](references/layouts/docs.md) — documentation sites with navigation and TOC
@@ -49,31 +52,33 @@ Based on the task, load the relevant reference files **before writing any code**
 - [editor](references/layouts/editor.md) — rich text editor with toolbars
 
 **Recipes** — complete patterns for common tasks:
+
 - [data-tables](references/recipes/data-tables.md) — tables with filters, pagination, sorting, selection
 - [auth](references/recipes/auth.md) — login, signup, forgot password forms
 - [overlays](references/recipes/overlays.md) — modals, slideovers, drawers, command palette
 - [navigation](references/recipes/navigation.md) — headers, sidebars, breadcrumbs, tabs
 
 **Quick reference:**
+
 - [components](references/components.md) — categorized component index for finding the right component name
 
 ### Routing table
 
-| Task | Load these references |
-|---|---|
-| Build a landing page | design-system, conventions, landing |
-| Build a dashboard / admin UI | conventions, component-selection, dashboard |
-| Add a settings page | conventions, forms |
-| Create a login / signup form | conventions, forms, auth |
-| Display data in a table | conventions, component-selection, data-tables |
-| Customize theme / brand colors | design-system |
-| Add a chat interface | conventions, chat |
-| Add a modal, slideover, or drawer | conventions, component-selection, overlays |
-| Build site navigation | conventions, component-selection, navigation |
-| Build a documentation site | conventions, docs |
-| Render markdown | component-selection, components, docs |
-| Add a rich text editor | conventions, editor |
-| General UI work | conventions, component-selection |
+| Task                              | Load these references                         |
+| --------------------------------- | --------------------------------------------- |
+| Build a landing page              | design-system, conventions, landing           |
+| Build a dashboard / admin UI      | conventions, component-selection, dashboard   |
+| Add a settings page               | conventions, forms                            |
+| Create a login / signup form      | conventions, forms, auth                      |
+| Display data in a table           | conventions, component-selection, data-tables |
+| Customize theme / brand colors    | design-system                                 |
+| Add a chat interface              | conventions, chat                             |
+| Add a modal, slideover, or drawer | conventions, component-selection, overlays    |
+| Build site navigation             | conventions, component-selection, navigation  |
+| Build a documentation site        | conventions, docs                             |
+| Render markdown                   | component-selection, components, docs         |
+| Add a rich text editor            | conventions, editor                           |
+| General UI work                   | conventions, component-selection              |
 
 ## Installation
 
@@ -86,9 +91,9 @@ pnpm add @nuxt/ui tailwindcss
 ```ts
 // nuxt.config.ts
 export default defineNuxtConfig({
-  modules: ['@nuxt/ui'],
-  css: ['~/assets/css/main.css']
-})
+  modules: ["@nuxt/ui"],
+  css: ["~/assets/css/main.css"],
+});
 ```
 
 ```css
@@ -114,35 +119,32 @@ pnpm add @nuxt/ui tailwindcss
 
 ```ts
 // vite.config.ts
-import { defineConfig } from 'vite'
-import vue from '@vitejs/plugin-vue'
-import ui from '@nuxt/ui/vite'
+import { defineConfig } from "vite";
+import vue from "@vitejs/plugin-vue";
+import ui from "@nuxt/ui/vite";
 
 export default defineConfig({
-  plugins: [
-    vue(),
-    ui()
-  ]
-})
+  plugins: [vue(), ui()],
+});
 ```
 
 ```ts
 // src/main.ts
-import './assets/css/main.css'
-import { createApp } from 'vue'
-import { createRouter, createWebHistory } from 'vue-router'
-import ui from '@nuxt/ui/vue-plugin'
-import App from './App.vue'
+import "./assets/css/main.css";
+import { createApp } from "vue";
+import { createRouter, createWebHistory } from "vue-router";
+import ui from "@nuxt/ui/vue-plugin";
+import App from "./App.vue";
 
-const app = createApp(App)
+const app = createApp(App);
 const router = createRouter({
   routes: [],
-  history: createWebHistory()
-})
+  history: createWebHistory(),
+});
 
-app.use(router)
-app.use(ui)
-app.mount('#app')
+app.use(router);
+app.use(ui);
+app.mount("#app");
 ```
 
 ```css

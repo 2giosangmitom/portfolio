@@ -4,7 +4,6 @@ export interface ProjectLike {
   description: string;
   category: string;
   url: string;
-  icon?: string;
   language?: string;
 }
 
@@ -17,22 +16,20 @@ const categoryIcons: Record<string, string> = {
   Tool: "i-lucide-wrench",
 };
 
-const icon = computed(() => props.project.icon ?? categoryIcons[props.project.category] ?? "i-lucide-code");
+const icon = computed(() => categoryIcons[props.project.category] ?? "i-lucide-code");
 const repoPath = computed(() => props.project.url.replace(/^https?:\/\/(www\.)?github\.com\//, ""));
 </script>
 
 <template>
   <UPageCard
+    :icon="icon"
     :title="project.title"
     :description="project.description"
-    :icon="icon"
     :to="project.url"
     target="_blank"
     rel="noopener noreferrer"
-    highlight
-    highlight-color="primary"
+    variant="outline"
     spotlight
-    :ui="{ title: 'font-mono text-base' }"
   >
     <template #footer>
       <div class="flex flex-wrap items-center gap-2">

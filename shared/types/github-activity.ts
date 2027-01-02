@@ -4,13 +4,11 @@ export type ContributionDay = {
   level: number;
 };
 
-export type RepositoryActivity = {
-  name: string;
-  href: string;
-  pushes: number;
-};
-
 export type GitHubActivity = {
-  contributions: ContributionDay[];
-  repositories: RepositoryActivity[];
+  /** Years with contributions, newest first. Empty when GitHub is unreachable. */
+  years: number[];
+  /** The year `days` describes. */
+  year: number;
+  total: number;
+  days: ContributionDay[];
 };

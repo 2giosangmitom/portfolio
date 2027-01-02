@@ -2,12 +2,10 @@ projects:
   - title: sqmeow.nvim
     description: A lightweight database client inside Neovim for browsing, querying, filtering, sorting, and editing data — without leaving the editor you already live in.
     category: Neovim
-    icon: i-lucide-database
     language: Lua
     url: https://github.com/2giosangmitom/sqmeow.nvim
   - title: nightfall.nvim
-    description: A Dracula-inspired Neovim colorscheme with theme variants, Tree-sitter and LSP highlights, and integrations for popular plugins. An argument about attention, written in color.
+    description: A Dracula-inspired Neovim colorscheme with theme variants, Tree-sitter and LSP highlights, and integrations for popular plugins.
     category: Neovim
-    icon: i-lucide-palette
     language: Lua
     url: https://github.com/2giosangmitom/nightfall.nvim
